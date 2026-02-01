@@ -13,14 +13,14 @@ def save_outcome(result):
 
 # 3. Function to read all past endings
 def read_outcomes():
-    print("\n--- History of Your Adventures ---")
+    print("\n--- PAST ADVENTURES ---")
     try:
-        my_file = open(FILENAME, "r")
-        all_text = my_file.read()
-        print(all_text)
-        my_file.close()
-    except:
-        print("No endings saved yet.")
+        with open(FILENAME, "r") as file:
+            # FIX: Using a for loop to read the file line by line
+            for line in file:
+                print(line.strip())
+    except FileNotFoundError:
+        print("No history found yet!")
 
 
 def technical_lab():
